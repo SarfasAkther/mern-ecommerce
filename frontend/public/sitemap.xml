@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- LUZI Homepage -->
+  <url>
+    <loc>https://mern-ecommerce-frontend-u13z.onrender.com/</loc>
+  </url>
+
+  <!-- LUZI White Formal Shirt -->
+  <url>
+    <loc>https://mern-ecommerce-frontend-u13z.onrender.com/product/6b229d4ed14adfc9ed32a467</loc>
+  </url>
+
+  <!-- luzi white formal pant-->
+    <url>
+        <loc>https://mern-ecommerce-frontend-u13z.onrender.com/product/6b229e68d14adfc9ed32a469</loc>
+    </url>
+
+    <!-- luzi white canvas shoe-->
+    <url>
+        <loc>https://mern-ecommerce-frontend-u13z.onrender.com/product/6b229fd5d14adfc9ed32a46d</loc>
+    </url>
+
+</urlset>
