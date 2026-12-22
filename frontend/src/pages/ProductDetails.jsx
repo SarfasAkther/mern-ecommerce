@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { Helmet } from "react-helmet-async";
 
 function ProductDetails() {
     const { id } = useParams();
@@ -167,6 +168,36 @@ function ProductDetails() {
 
     return (
         <div className="product-details-page">
+            
+
+
+            <Helmet>
+                <title>{product.name} | LUZI</title>
+
+                <meta
+                    name="description"
+                    content={`Shop ${product.name} online at LUZI. Smart men's fashion at affordable prices with delivery across Kerala.`}
+                />
+
+                <link
+                    rel="canonical"
+                    href={`https://mern-ecommerce-frontend-u13z.onrender.com/product/${product._id}`}
+                />
+
+                <meta property="og:title" content={`${product.name} | LUZI`} />
+
+                <meta
+                    property="og:description"
+                    content={`Shop ${product.name} online at LUZI.`}
+                />
+                <meta
+                    property="og:image"
+                    content={product.image}
+                />
+                <meta property="og:type" content="product" />
+                <meta property="og:url" content={`https://mern-ecommerce-frontend-u13z.onrender.com/product/${product._id}`} />
+                <meta property="og:site_name" content="LUZI" />
+            </Helmet>
 
             {/* Product Section */}
 
