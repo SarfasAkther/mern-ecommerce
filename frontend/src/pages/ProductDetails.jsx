@@ -197,6 +197,29 @@ function ProductDetails() {
                 <meta property="og:type" content="product" />
                 <meta property="og:url" content={`https://mern-ecommerce-frontend-u13z.onrender.com/product/${product._id}`} />
                 <meta property="og:site_name" content="LUZI" />
+
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        "@context": "https://schema.org/",
+                        "@type": "Product",
+                        name: product.name,
+                        image: product.image,
+                        description: product.description,
+                        brand: {
+                            "@type": "Brand",
+                            name: "LUZI"
+                        },
+                        offers: {
+                            "@type": "Offer",
+                            url: `https://mern-ecommerce-frontend-u13z.onrender.com/product/${product._id}`,
+                            priceCurrency: "INR",
+                            price: product.price,
+                            availability: product.stock > 0
+                                ? "https://schema.org/InStock"
+                                : "https://schema.org/OutOfStock"
+                        }
+                    })}
+                </script>
             </Helmet>
 
             {/* Product Section */}
