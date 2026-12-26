@@ -14,6 +14,22 @@ function ProductDetails() {
     const [product, setProduct] = useState(null);
     const [reviews, setReviews] = useState([]);
     const [relatedProducts, setRelatedProducts] = useState([]);
+    useEffect(() => {
+        if (!product || typeof window.gtag !== "function") return;
+
+        window.gtag("event", "view_item", {
+            currency: "INR",
+            value: Number(product.price),
+            items: [
+                {
+                    item_id: product._id,
+                    item_name: product.name,
+                    price: Number(product.price),
+                    quantity: 1
+                }
+            ]
+        });
+    }, [product]);
 
     const [rating, setRating] = useState(5);
     const [comment, setComment] = useState("");
@@ -276,9 +292,24 @@ function ProductDetails() {
 
                     {product.stock > 0 ? (
                         <button
-                            onClick={() =>
-                                addToCart(product)
-                            }
+                            onClick={() => {
+                                addToCart(product);
+
+                                if (typeof window.gtag === "function") {
+                                    window.gtag("event", "add_to_cart", {
+                                        currency: "INR",
+                                        value: Number(product.price),
+                                        items: [
+                                            {
+                                                item_id: product._id,
+                                                item_name: product.name,
+                                                price: Number(product.price),
+                                                quantity: 1
+                                            }
+                                        ]
+                                    });
+                                }
+                            }}
                             className="add-to-cart-button"
                         >
                             Add to Cart

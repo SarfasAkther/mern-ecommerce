@@ -143,12 +143,32 @@ function Cart() {
                             Continue Shopping
                         </button>
                     </Link>
-
-                    <Link to="/checkout">
+                    <Link
+                        to="/checkout"
+                        onClick={() => {
+                            if (typeof window.gtag === "function") {
+                                window.gtag("event", "begin_checkout", {
+                                    currency: "INR",
+                                    value: cart.reduce(
+                                        (total, item) =>
+                                            total + item.price * item.quantity,
+                                        0
+                                    ),
+                                    items: cart.map((item) => ({
+                                        item_id: item._id,
+                                        item_name: item.name,
+                                        price: Number(item.price),
+                                        quantity: item.quantity
+                                    }))
+                                });
+                            }
+                        }}
+                    >
                         <button>
                             Proceed to Checkout
                         </button>
                     </Link>
+                   
 
                 </div>
 
