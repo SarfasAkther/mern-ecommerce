@@ -114,6 +114,22 @@ function Checkout() {
     // Razorpay payment
 
     const payWithRazorpay = async () => {
+        // Load Razorpay SDK only when required
+            if (!window.Razorpay) {
+                await new Promise((resolve, reject) => {
+                    const script = document.createElement("script");
+
+                    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+
+                    script.onload = resolve;
+
+                    script.onerror = () => {
+                        reject(new Error("Failed to load Razorpay SDK"));
+                    };
+
+                    document.body.appendChild(script);
+                });
+            }
 
         // Step 1: Create Razorpay order
 
@@ -292,11 +308,7 @@ function Checkout() {
         };
 
 
-        if (!window.Razorpay) {
-            throw new Error(
-                "Razorpay SDK not loaded"
-            );
-        }
+        
 
 
         const razorpay =
